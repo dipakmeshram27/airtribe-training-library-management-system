@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: library-management
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/library}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+logging:
+  file:
+    name: logs/library.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 14
+  level:
+    root: INFO
+    com.library: DEBUG
